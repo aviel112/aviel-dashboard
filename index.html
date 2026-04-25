@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>אביאל עמירה פיטנס - סוכן קריאטיבי</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #0f0f0f;
+    color: #f0f0f0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 30px 16px;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 620px;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .avatar {
+    width: 52px;
+    height: 52px;
+    background: linear-gradient(135deg, #6c63ff, #a855f7);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .header-text h1 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .header-text p {
+    font-size: 13px;
+    color: #888;
+    margin-top: 2px;
+  }
+
+  /* Type buttons - row 1 */
+  .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .btn-type {
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1.5px solid #333;
+    background: transparent;
+    color: #ccc;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+
+  .btn-type:hover {
+    border-color: #6c63ff;
+    color: #fff;
+  }
+
+  .btn-type.active {
+    background: #6c63ff;
+    border-color: #6c63ff;
+    color: #fff;
+  }
+
+  .btn-type.highlight {
+    background: linear-gradient(135deg, #6c63ff, #a855f7);
+    border-color: transparent;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: #222;
+    margin: 14px 0;
+  }
+
+  /* Settings */
+  .settings-title {
+    font-size: 12px;
+    color: #555;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  .settings-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .settings-col {
+    flex: 1;
+  }
+
+  .settings-col label {
+    display: block;
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 6px;
+  }
+
+  .settings-col select,
+  .settings-col input[type="text"],
+  .settings-col textarea {
+    width: 100%;
+    background: #1a1a1a;
+    border: 1.5px solid #2a2a2a;
+    border-radius: 10px;
+    color: #ddd;
+    font-size: 14px;
+    padding: 10px 12px;
+    font-family: inherit;
+    direction: rtl;
+    transition: border-color 0.2s;
+    outline: none;
+    -webkit-appearance: none;
+  }
+
+  .settings-col select:focus,
+  .settings-col input[type="text"]:focus,
+  .settings-col textarea:focus {
+    border-color: #6c63ff;
+  }
+
+  .settings-col textarea {
+    resize: vertical;
+    min-height: 80px;
+  }
+
+  /* Optional section */
+  .optional-section {
+    margin-bottom: 14px;
+  }
+
+  .optional-label {
+    font-size: 12px;
+    color: #555;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .optional-note {
+    font-size: 11px;
+    color: #444;
+    margin-bottom: 6px;
+  }
+
+  .upload-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: #1a1a1a;
+    border: 1.5px dashed #333;
+    border-radius: 10px;
+    color: #666;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+
+  .upload-btn:hover {
+    border-color: #6c63ff;
+    color: #aaa;
+  }
+
+  /* Generate button */
+  .generate-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #6c63ff, #a855f7);
+    border: none;
+    border-radius: 14px;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    margin-top: 8px;
+    transition: opacity 0.2s, transform 0.1s;
+    letter-spacing: 0.3px;
+  }
+
+  .generate-btn:hover { opacity: 0.9; }
+  .generate-btn:active { transform: scale(0.99); }
+
+  /* Output */
+  .output-box {
+    margin-top: 20px;
+    background: #1a1a1a;
+    border: 1.5px solid #2a2a2a;
+    border-radius: 14px;
+    padding: 18px;
+    white-space: pre-wrap;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #e0e0e0;
+    display: none;
+  }
+
+  .output-box.visible { display: block; }
+
+  .output-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .output-header span {
+    font-size: 12px;
+    color: #555;
+  }
+
+  .copy-btn {
+    padding: 6px 14px;
+    background: #252525;
+    border: 1px solid #333;
+    border-radius: 8px;
+    color: #aaa;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+
+  .copy-btn:hover { background: #2e2e2e; color: #fff; }
+
+  .loading {
+    text-align: center;
+    color: #6c63ff;
+    font-size: 14px;
+    padding: 20px;
+    display: none;
+  }
+  .loading.visible { display: block; }
+
+  /* API key notice */
+  .api-notice {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 10px;
+    padding: 14px;
+    margin-top: 16px;
+    font-size: 13px;
+    color: #777;
+    text-align: center;
+  }
+
+  .api-notice a {
+    color: #6c63ff;
+    text-decoration: none;
+  }
+
+  /* API key input */
+  .api-key-section {
+    margin-bottom: 20px;
+    background: #1a1a1a;
+    border: 1.5px solid #2a2a2a;
+    border-radius: 12px;
+    padding: 14px;
+  }
+
+  .api-key-section label {
+    display: block;
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 6px;
+  }
+
+  .api-key-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .api-key-row input {
+    flex: 1;
+    background: #111;
+    border: 1.5px solid #2a2a2a;
+    border-radius: 8px;
+    color: #ddd;
+    font-size: 13px;
+    padding: 8px 12px;
+    font-family: monospace;
+    outline: none;
+    direction: ltr;
+  }
+
+  .api-key-row input:focus { border-color: #6c63ff; }
+
+  .api-save-btn {
+    padding: 8px 16px;
+    background: #6c63ff;
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="avatar">💪</div>
+    <div class="header-text">
+      <h1>אביאל עמירה פיטנס</h1>
+      <p>הסוכן הקריאטיבי • תזונה וכושר</p>
+    </div>
+  </div>
+
+  <!-- API Key -->
+  <div class="api-key-section">
+    <label>מפתח Anthropic API</label>
+    <div class="api-key-row">
+      <input type="password" id="apiKey" placeholder="sk-ant-..." />
+      <button class="api-save-btn" onclick="saveKey()">שמור</button>
+    </div>
+  </div>
+
+  <!-- Type buttons row 1 -->
+  <div class="btn-group" id="typeGroup">
+    <button class="btn-type" onclick="selectType(this, 'יומן תוקן')">יומן תוקן</button>
+    <button class="btn-type" onclick="selectType(this, 'בנק הצלחות')">בנק הצלחות</button>
+    <button class="btn-type" onclick="selectType(this, 'ההיסטוריה')">ההיסטוריה</button>
+    <button class="btn-type" onclick="selectType(this, 'נתח פוסט')">נתח פוסט</button>
+    <button class="btn-type highlight" onclick="selectType(this, 'יצור תוקן')">● יצור תוקן</button>
+    <button class="btn-type" onclick="selectType(this, 'הקול שלי')">הקול שלי</button>
+  </div>
+
+  <!-- Type buttons row 2 -->
+  <div class="btn-group" id="formatGroup">
+    <button class="btn-type" onclick="selectFormat(this, 'תיאור שירותת')">תיאור שירותת</button>
+    <button class="btn-type" onclick="selectFormat(this, 'מדריך')">מדריך</button>
+    <button class="btn-type" onclick="selectFormat(this, 'פרסומת')">פרסומת</button>
+    <button class="btn-type" onclick="selectFormat(this, 'קמפיין')">קמפיין</button>
+    <button class="btn-type active" onclick="selectFormat(this, 'פוסט')">● פוסט</button>
+  </div>
+
+  <div class="divider"></div>
+  <div class="settings-title">הגדרות</div>
+
+  <!-- Tone + Audience -->
+  <div class="settings-row">
+    <div class="settings-col">
+      <label>קהל יעד</label>
+      <select id="audience">
+        <option value="נשים אחרי לידה">נשים אחרי לידה</option>
+        <option value="גברים 30+">גברים 30+</option>
+        <option value="כללי">כללי</option>
+        <option value="מתחילים">מתחילים</option>
+        <option value="מתקדמים">מתקדמים</option>
+      </select>
+    </div>
+    <div class="settings-col">
+      <label>טון</label>
+      <select id="tone">
+        <option value="מעורר השראה">מעורר השראה</option>
+        <option value="מקצועי">מקצועי</option>
+        <option value="חברי וחם">חברי וחם</option>
+        <option value="ישיר ומוטיבציוני">ישיר ומוטיבציוני</option>
+        <option value="הומוריסטי">הומוריסטי</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Topic -->
+  <div class="optional-section">
+    <label class="optional-label">נושא</label>
+    <div class="settings-col">
+      <input type="text" id="topic" placeholder="מה הנושא?" />
+    </div>
+  </div>
+
+  <!-- Optional post example -->
+  <div class="optional-section">
+    <label class="optional-label">מידול מפוסט <span style="color:#444">(אופציונלי)</span></label>
+    <div class="settings-col">
+      <textarea id="examplePost" placeholder="כתוב בסגנון של פוסט ספציפי..."></textarea>
+    </div>
+  </div>
+
+  <!-- Upload -->
+  <div class="optional-section">
+    <label class="optional-label">קובץ / תמונה <span style="color:#444">(אופציונלי)</span></label>
+    <button class="upload-btn" onclick="document.getElementById('fileInput').click()">
+      ⬆ העלה
+    </button>
+    <input type="file" id="fileInput" style="display:none" accept="image/*,.pdf,.txt" onchange="handleFile(this)" />
+    <span id="fileName" style="font-size:12px; color:#555; margin-right:10px;"></span>
+  </div>
+
+  <!-- Generate -->
+  <button class="generate-btn" onclick="generate()">★ יצור תוקן</button>
+
+  <!-- Loading -->
+  <div class="loading" id="loading">מייצר תוכן... ✨</div>
+
+  <!-- Output -->
+  <div class="output-box" id="output">
+    <div class="output-header">
+      <span id="outputLabel">פוסט</span>
+      <button class="copy-btn" onclick="copyOutput()">העתק</button>
+    </div>
+    <div id="outputText"></div>
+  </div>
+
+</div>
+
+<script>
+let selectedType = 'יצור תוקן';
+let selectedFormat = 'פוסט';
+
+function selectType(btn, type) {
+  document.querySelectorAll('#typeGroup .btn-type').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  selectedType = type;
+}
+
+function selectFormat(btn, fmt) {
+  document.querySelectorAll('#formatGroup .btn-type').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  selectedFormat = fmt;
+  document.getElementById('outputLabel').textContent = fmt;
+  document.querySelector('.generate-btn').textContent = '★ יצור ' + fmt;
+}
+
+function saveKey() {
+  const key = document.getElementById('apiKey').value.trim();
+  if (key) {
+    localStorage.setItem('anthropic_key', key);
+    document.getElementById('apiKey').placeholder = '✓ נשמר';
+    document.getElementById('apiKey').value = '';
+    alert('מפתח נשמר בהצלחה ✓');
+  }
+}
+
+function handleFile(input) {
+  if (input.files[0]) {
+    document.getElementById('fileName').textContent = input.files[0].name;
+  }
+}
+
+async function generate() {
+  const apiKey = localStorage.getItem('anthropic_key') || document.getElementById('apiKey').value.trim();
+  if (!apiKey) {
+    alert('נא להכניס מפתח API תחילה');
+    return;
+  }
+
+  const topic = document.getElementById('topic').value.trim();
+  const audience = document.getElementById('audience').value;
+  const tone = document.getElementById('tone').value;
+  const example = document.getElementById('examplePost').value.trim();
+
+  if (!topic) {
+    alert('נא להכניס נושא');
+    return;
+  }
+
+  const systemPrompt = `אתה אביאל עמירה — מאמן כושר ותזונה שעובד בשיטת אחד על אחד, מתאמן יחד עם הלקוח. הסגנון שלך: ישיר, מעצים, אותנטי. אתה כותב תוכן שיווקי לרשתות חברתיות.`;
+
+  let userPrompt = `כתוב ${selectedFormat} על הנושא: "${topic}"
+קהל יעד: ${audience}
+טון: ${tone}`;
+
+  if (example) userPrompt += `\n\nכתוב בסגנון דומה לפוסט הזה:\n${example}`;
+
+  document.getElementById('loading').classList.add('visible');
+  document.getElementById('output').classList.remove('visible');
+
+  try {
+    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': apiKey,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 1024,
+        system: systemPrompt,
+        messages: [{ role: 'user', content: userPrompt }]
+      })
+    });
+
+    const data = await res.json();
+    if (data.error) throw new Error(data.error.message);
+
+    document.getElementById('outputText').textContent = data.content[0].text;
+    document.getElementById('output').classList.add('visible');
+  } catch (err) {
+    document.getElementById('outputText').textContent = 'שגיאה: ' + err.message;
+    document.getElementById('output').classList.add('visible');
+  } finally {
+    document.getElementById('loading').classList.remove('visible');
+  }
+}
+
+function copyOutput() {
+  const text = document.getElementById('outputText').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.querySelector('.copy-btn');
+    btn.textContent = '✓ הועתק';
+    setTimeout(() => btn.textContent = 'העתק', 2000);
+  });
+}
+
+// Load saved key indicator
+window.onload = () => {
+  if (localStorage.getItem('anthropic_key')) {
+    document.getElementById('apiKey').placeholder = '● מפתח שמור';
+  }
+};
+</script>
+</body>
+</html>
